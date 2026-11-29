@@ -58,12 +58,11 @@ app_config_default:
     memory_alertmanager: 50Mi
     memory_loki: 100Mi
     memory_prometheus: 600Mi
-    memory_promtail: 100Mi
     namespace: grafana
     subdomain: grafana
-    version: 10.2.2
-    version_helm: 54.2.2
-    version_loki_helm: 2.8.2
+    version: 13.3.2
+    version_helm: 94.2.2
+    version_loki_helm: 21.6.4
 
     dashboards:
       jitsi_meet_system: https://raw.githubusercontent.com/systemli/prometheus-jitsi-meet-exporter/1.2.1/dashboards/jitsi-meet-system.json

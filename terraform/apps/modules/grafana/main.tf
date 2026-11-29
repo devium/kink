@@ -54,6 +54,7 @@ resource "helm_release" "grafana" {
         requests:
           memory: ${var.config.memory}
 
+      assertNoLeakedSecrets: false
       adminPassword: ${var.config.admin_password}
 
       dashboards:
@@ -143,28 +144,39 @@ resource "helm_release" "grafana" {
 resource "helm_release" "loki" {
   name       = "${var.cluster_vars.release_name}-loki"
   namespace  = var.config.namespace
-  repository = "https://grafana.github.io/helm-charts"
-  chart      = "loki-stack"
+  repository = "https://grafana-community.github.io/helm-charts/"
+  chart      = "loki"
   version    = var.config.version_loki_helm
 
   values = [<<-YAML
+    global:
+      dnsService: rke2-coredns-rke2-coredns
+
     loki:
-      resources:
-        requests:
-          memory: ${var.config.memory_loki}
+      commonConfig:
+        replication_factor: 1
 
-      config:
-        query_scheduler:
-          max_outstanding_requests_per_tenant: 2048
+      storage:
+        type: filesystem
 
-        query_range:
-          parallelise_shardable_queries: false
-          split_queries_by_interval: 0
+      useTestSchema: true
 
-    promtail:
-      resources:
-        requests:
-          memory: ${var.config.memory_promtail}
+    singleBinary:
+      persistence:
+        enabled: false
+
+    backend:
+      replicas: 0
+
+    read:
+      replicas: 0
+
+    write:
+      replicas: 0
+
+    chunksCache:
+      allocatedMemory: 256
+      allocatedCPU: 0m
   YAML
   ]
 }

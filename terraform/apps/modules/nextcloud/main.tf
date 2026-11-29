@@ -158,7 +158,7 @@ resource "helm_release" "nextcloud" {
 
     cronjob:
       enabled: true
-      type: cronjob
+      type: sidecar
 
     redis:
       enabled: true
