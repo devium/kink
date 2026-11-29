@@ -195,8 +195,8 @@ app_config_default:
     seed: 0
     subdomain: minecraft
     version: latest
-    version_game: 1.21.11
-    version_helm: 5.0.0
+    version_game: "26.3"
+    version_helm: 5.4.0
 
     volume:
       handle:
